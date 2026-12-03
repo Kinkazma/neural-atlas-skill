@@ -1,0 +1,12 @@
+{
+  "name": "neural-atlas-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "dependencies": {
+    "@krv-labs/pulsar": "0.7.0",
+    "@upstash/context7-mcp": "4.9.1"
+  }
+}

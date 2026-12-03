@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="<!--POLICY-->">
+  <title>Neural Atlas</title>
+  <style><!--STYLE--></style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand-row">
+        <span id="provenance" class="provenance"></span>
+      </div>
+      <h1>Neural Atlas</h1>
+      <p id="summary"></p>
+      <div class="controls">
+        <label>Modèle<select id="model"></select></label>
+        <label>Population<select id="population"></select></label>
+        <label>Couche<select id="layer"></select></label>
+        <label>Groupe<select id="group"></select></label>
+        <label>Canal<select id="channel"></select></label>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="context">
+      <p id="scope"></p>
+      <a id="manifest" class="text-link">Export JSON</a>
+    </div>
+    <div class="dashboard">
+      <section aria-labelledby="analysis-title" class="panel">
+        <div class="panel-head">
+          <h2 id="analysis-title">Activité et centralité</h2>
+          <p id="chart-context"></p>
+        </div>
+        <canvas id="scatter" height="280" role="img" aria-label="Nuage de points du RMS et de la centralité par canal. Les valeurs exactes figurent sous le graphique."></canvas>
+        <div class="table-wrap" id="channels"></div>
+      </section>
+      <section aria-labelledby="details-title" class="panel">
+        <div class="panel-head">
+          <h2 id="details-title">Canal</h2>
+          <p id="channel-context"></p>
+        </div>
+        <div id="details"></div>
+        <div id="spatial"></div>
+        <details id="proofs"><summary>Provenance et preuves</summary><div id="evidence"></div></details>
+      </section>
+      <section aria-labelledby="graphs-title" class="panel wide">
+        <div class="panel-head graph-head">
+          <div><h2 id="graphs-title">Graphes</h2><p id="graph-context"></p></div>
+          <label>Vue<select id="graph"></select></label>
+        </div>
+        <div id="graph-detail"></div>
+      </section>
+      <section aria-labelledby="topology-title" class="panel wide" id="topology-panel" hidden>
+        <div class="panel-head"><h2 id="topology-title">Persistance</h2><p id="topology-context"></p></div>
+        <div id="topology"></div>
+      </section>
+    </div>
+  </main>
+  <script id="atlas-data" type="application/json"><!--DATA--></script>
+  <script><!--SCRIPT--></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RTD result v1 (future adapter)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "definition_id",
+    "normalization",
+    "pairing",
+    "backends",
+    "directions",
+    "score",
+    "essential_classes",
+    "evidence_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "blocked",
+        "failed",
+        "degenerate_scale"
+      ]
+    },
+    "definition_id": {
+      "type": "string"
+    },
+    "normalization": {
+      "type": "object"
+    },
+    "pairing": {
+      "type": "object",
+      "required": [
+        "n_observations",
+        "ids_sha256"
+      ],
+      "properties": {
+        "n_observations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ids_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "backends": {
+      "type": "object"
+    },
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "score"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "essential_classes": {
+      "type": "object"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "timing": {
+      "type": "object"
+    },
+    "precision": {
+      "type": "object"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "score": {
+            "type": "number",
+            "minimum": 0
+          },
+          "directions": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "from",
+                "to",
+                "score"
+              ],
+              "properties": {
+                "score": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "backends": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "normalization": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "definition_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "score": {
+            "type": "null"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

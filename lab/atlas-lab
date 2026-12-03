@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+LAB_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+SKILL_DIR="$LAB_DIR/../.agents/skills/neural-atlas"
+PY="$LAB_DIR/.venv/bin/python"
+export PYTHONDONTWRITEBYTECODE=1
+export HF_HUB_OFFLINE=1
+export PYTORCH_ENABLE_MPS_FALLBACK=0
+SUBCOMMAND=${1:-help}
+if [ "$#" -gt 0 ]; then shift; fi
+cd "$LAB_DIR"
+case "$SUBCOMMAND" in
+  status) exec "$PY" -B "$LAB_DIR/../verify.py" "$@" ;;
+  doctor) exec "$PY" "$SKILL_DIR/scripts/preflight.py" --workspace "$LAB_DIR" --probe-torch "$@" ;;
+  smoke) exec "$PY" "$SKILL_DIR/scripts/smoke_core.py" "$@" ;;
+  ph) exec "$PY" -m ph "$@" ;;
+  rtd) exec "$PY" -m rtd "$@" ;;
+  rtdae) exec "$PY" -m rtdae "$@" ;;
+  digits) exec "$PY" fixtures/digits.py "$@" ;;
+  digits-atlas) exec "$PY" fixtures/export_digits_atlas.py "$@" ;;
+  digits-rtd) exec "$PY" fixtures/qualify_rtd.py "$@" ;;
+  digits-benchmark) exec "$PY" fixtures/benchmark_digits.py "$@" ;;
+  atlas) exec "$PY" atlas/atlas.py "$@" ;;
+  paired) exec "$PY" "$LAB_DIR/readers/paired/build.py" "$@" ;;
+  graph) exec "$PY" "$LAB_DIR/readers/graph/activation_graph.py" "$@" ;;
+  help|-h|--help) printf '%s\n' 'Usage: atlas-lab status|doctor|smoke|ph|rtd|rtdae|paired|graph|digits|digits-atlas|digits-rtd|digits-benchmark|atlas [arguments]' ;;
+  *) printf '%s\n' "Commande inconnue : $SUBCOMMAND" >&2; exit 2 ;;
+esac

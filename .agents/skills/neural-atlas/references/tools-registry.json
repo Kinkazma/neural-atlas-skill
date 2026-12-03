@@ -1,0 +1,777 @@
+{
+  "schema_version": "1.0",
+  "verified_at_utc": "2026-11-27 02:46:17 UTC",
+  "scope": "Références documentaires des méthodes. Les sondes et les tests de la distribution vérifient les installations.",
+  "policy": {
+    "cuda": "Aucune dépendance CUDA requise dans les environnements cibles. Les dépôts CUDA servent de références.",
+    "mps": "Une déclaration de backend ou une dépendance PyTorch ne constitue pas un test opérationnel MPS.",
+    "versions": "Vérifier les versions disponibles puis verrouiller les versions et commits réellement installés. Les SHA ci-dessous identifient des fichiers consultés, pas des commits d'installation.",
+    "selection": "Les outils demandés restent évaluables ; les ajouts tardifs restent facultatifs."
+  },
+  "tools": [
+    {
+      "id": "pulsar",
+      "name": "Pulsar",
+      "family": "topologie_exploratoire",
+      "type": "mcp_cli",
+      "source_url": "https://github.com/Krv-Labs/pulsar",
+      "purpose": "Explorer des tableaux d'activations avec la chaîne Thema/Ball Mapper et des seuils H0 ; exporter graphes et dossiers de clusters.",
+      "mac_status": "documented",
+      "cuda_requirement": "none_documented",
+      "installation_notes": "Version courante 0.7 : paquet npm @krv-labs/pulsar, exécution MCP avec sous-commande mcp. macOS arm64/x64 explicitement listés. Ne pas reprendre l'ancienne commande uvx thema-pulsar (0.6 figée). Éviter install global multi-clients : configurer seulement le Codex demandé après lecture de sa CLI.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "BSD-3-Clause",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/Krv-Labs/pulsar/blob/main/README.md",
+          "blob_sha": "5e4ef78bd4ae9e264711937e4bc1c1c24ec8c59c"
+        },
+        {
+          "url": "https://github.com/Krv-Labs/pulsar"
+        }
+      ],
+      "package_names": [
+        "@krv-labs/pulsar"
+      ],
+      "smoke_test": "Handshake MCP ; ingérer un petit tableau local ; exécuter une analyse avec configurations/seeds enregistrés ; vérifier les exports et la provenance.",
+      "limitations": "Ce graphe exploratoire n'est ni un graphe causal ni une preuve de canal supprimable."
+    },
+    {
+      "id": "nnsight",
+      "name": "NNsight",
+      "family": "interventions",
+      "type": "python_library",
+      "source_url": "https://github.com/ndif-team/nnsight",
+      "purpose": "Capturer et modifier les valeurs internes des modèles PyTorch pour ablations et activation patching.",
+      "mac_status": "unverified",
+      "cuda_requirement": "optional_extras_vllm_serve_require_cuda",
+      "installation_notes": "Installer nnsight sans extras vllm/serve. CPU d'abord ; tester MPS sur les opérations effectivement utilisées. Aucun recours à NDIF distant requis pour TruFor local.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/ndif-team/nnsight/blob/main/README.md",
+          "blob_sha": "116be8e9dc3741a5e117d817b2b780561c98bd22"
+        },
+        {
+          "url": "https://github.com/ndif-team/nnsight/blob/main/pyproject.toml",
+          "blob_sha": "8e65302066afaab6d498d9b7b427113646094488"
+        }
+      ],
+      "package_names": [
+        "nnsight"
+      ],
+      "smoke_test": "Comparer les sorties sans intervention à PyTorch natif ; intervenir sur un canal d'un petit réseau connu ; vérifier gradients et restauration du modèle."
+    },
+    {
+      "id": "nnsight-skills",
+      "name": "Skills NNsight",
+      "family": "orchestration",
+      "type": "agent_skill",
+      "source_url": "https://github.com/ndif-team/skills",
+      "purpose": "Enseigner à Codex l'API et les méthodes d'intervention NNsight.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "none_for_skill",
+      "installation_notes": "Le chemin courant est plugins/nnsight/skills/nnsight. Les autres skills nnspec/nnterp/ndif couvrent des besoins supplémentaires ; elles ne sont pas prérequis automatiques pour TruFor. Lire les instructions officielles de la version locale de Codex et installer le dossier réel après inspection.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/ndif-team/skills/blob/main/README.md"
+        },
+        {
+          "url": "https://github.com/ndif-team/skills/tree/main/plugins/nnsight/skills/nnsight"
+        }
+      ],
+      "package_names": [],
+      "smoke_test": "Nouvelle conversation : vérifier découverte de la skill et son chargement sur une tâche d'intervention locale."
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "family": "documentation",
+      "type": "mcp_service",
+      "source_url": "https://github.com/upstash/context7",
+      "purpose": "Résoudre les bibliothèques indexées et récupérer documentation/API à jour.",
+      "mac_status": "documented",
+      "cuda_requirement": "none",
+      "installation_notes": "Choisir une seule intégration supportée par Codex local (plugin, HTTP ou stdio). Documentation actuelle : OAuth ou clé API ; ne jamais écrire de secret dans le dossier de transmission. Poursuivre avec docs officielles si authentification non disponible.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/upstash/context7/blob/master/README.md",
+          "blob_sha": "4c806dab8b5b7852523be8f07282c0ee134eb8f2"
+        },
+        {
+          "url": "https://context7.com/docs/resources/all-clients"
+        }
+      ],
+      "package_names": [
+        "@upstash/context7-mcp"
+      ],
+      "smoke_test": "resolve-library-id puis query-docs sur une bibliothèque effectivement utilisée ; consigner le résultat et sa version."
+    },
+    {
+      "id": "jupyter-mcp",
+      "name": "Jupyter Server MCP",
+      "family": "orchestration",
+      "type": "mcp_server_extension",
+      "source_url": "https://github.com/jupyter-ai-contrib/jupyter-server-mcp",
+      "purpose": "Exposer des fonctions Python enregistrées dans un Jupyter Server via MCP.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_documented",
+      "installation_notes": "Installer jupyter-server-mcp dans l'environnement Jupyter Server ; configurer explicitement les fonctions autorisées. Le proxy jupyter-server-mcp-proxy découvre le serveur. Un serveur Jupyter ne partage pas automatiquement le namespace d'un kernel : prévoir et tester la liaison appropriée.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "BSD-3-Clause",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/jupyter-ai-contrib/jupyter-server-mcp/blob/main/pyproject.toml",
+          "blob_sha": "0799115a0f640fb195c4f2a7f6be94ce47314e10"
+        },
+        {
+          "url": "https://github.com/jupyter-ai-contrib/jupyter-server-mcp/blob/main/README.md"
+        },
+        {
+          "url": "https://github.com/jupyter-ai-contrib/jupyter-server-mcp"
+        }
+      ],
+      "package_names": [
+        "jupyter-server-mcp"
+      ],
+      "smoke_test": "Appeler une fonction pure exposée, puis vérifier explicitement si l'objet modèle persiste dans le même kernel/processus entre deux appels.",
+      "limitations": "Ne pas annoncer exécution arbitraire de notebooks ou persistance des tenseurs sans outil enregistré et test réel."
+    },
+    {
+      "id": "ripser",
+      "name": "Ripser.py",
+      "family": "homologie_persistante",
+      "type": "python_cpp_library",
+      "source_url": "https://github.com/scikit-tda/ripser.py",
+      "purpose": "Calculer la persistance de Vietoris–Rips sur nuages et matrices de distances ; moteur CPU.",
+      "mac_status": "documented",
+      "cuda_requirement": "none_documented",
+      "installation_notes": "Installer ripser ; le pyproject déclare déjà persim, NumPy, SciPy, scikit-learn et Cython. Disponibilité exacte des roues arm64 à vérifier pour la version Python choisie.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT (README/pyproject ; contrôler LICENSE.txt de la version verrouillée)",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/scikit-tda/ripser.py/blob/master/README.md",
+          "blob_sha": "e9683d92ecf5b8bce0eaa9a2d2fa9972fe629d28"
+        },
+        {
+          "url": "https://github.com/scikit-tda/ripser.py/blob/master/pyproject.toml",
+          "blob_sha": "076ee6381498995160c816c0a61483f6914139c4"
+        },
+        {
+          "url": "https://github.com/scikit-tda/ripser.py/blob/master/setup.py",
+          "blob_sha": "3078e931b2ca69fb8e3836a916c7740492e72119"
+        }
+      ],
+      "package_names": [
+        "ripser"
+      ],
+      "smoke_test": "Cas synthétiques H0/H1 ; points dupliqués, matrice avec zéros hors diagonale, seuil fini ; confronter petits résultats à un oracle indépendant."
+    },
+    {
+      "id": "persim",
+      "name": "Persim (compagnon de Ripser)",
+      "family": "comparaison_persistance",
+      "type": "python_library",
+      "source_url": "https://github.com/scikit-tda/persim",
+      "purpose": "Distances et représentation des diagrammes ; distinct du calcul de persistance et de RTD.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_documented",
+      "installation_notes": "Conserver comme dépendance intégrée à l'entrée Ripser, sans réimplémentation inutile. Bottleneck et Wasserstein courants éliminent les décès non finis en émettant un avertissement : définir séparément la politique des classes essentielles.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/scikit-tda/persim/blob/master/README.md",
+          "blob_sha": "ea0c1bcd77f8b70ff1c7da4f3b803cf7d8b60783"
+        },
+        {
+          "url": "https://github.com/scikit-tda/persim/blob/master/persim/bottleneck.py",
+          "blob_sha": "c117b0a09b79032280bfe5312bfd21f329392e6a"
+        },
+        {
+          "url": "https://github.com/scikit-tda/persim/blob/master/persim/wasserstein.py",
+          "blob_sha": "907810a92ffd9a4b24fe8e61d02a6d9bf2cf6ec8"
+        }
+      ],
+      "package_names": [
+        "persim"
+      ],
+      "group_with": "ripser",
+      "smoke_test": "Diagrammes identiques, vides, points vers diagonale, classes essentielles traitées explicitement ; ne pas assimiler distance de diagrammes et RTD."
+    },
+    {
+      "id": "neural-persistence",
+      "name": "Neural Persistence",
+      "family": "topologie_poids",
+      "type": "research_code",
+      "source_url": "https://github.com/BorgwardtLab/Neural-Persistence",
+      "purpose": "Analyser la filtration des poids selon la méthode ICLR 2019, comme diagnostic structurel.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "not_mathematically_required",
+      "installation_notes": "Éviter le Docker historique TensorFlow 1.6 ; extraire et valider une implémentation CPU moderne de la métrique en conservant attribution et conventions exactes. Le dépôt s'appuie sur Aleph ancien.",
+      "role": "selected_research",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/BorgwardtLab/Neural-Persistence/blob/master/README.md",
+          "blob_sha": "5287b700b1564272fd15e987afb710f888af594b"
+        },
+        {
+          "url": "https://github.com/BorgwardtLab/Neural-Persistence/blob/master/Dockerfile",
+          "blob_sha": "4510cf1ea69da1543fa51c522aa1283bc1d85a92"
+        }
+      ],
+      "package_names": [],
+      "smoke_test": "Petites matrices à persistance connue ; contrôles de changement d'échelle et permutation des poids.",
+      "limitations": "La métrique des poids ne mesure pas à elle seule l'utilité causale ; confronter notamment à variance/normes."
+    },
+    {
+      "id": "deep-graph-persistence",
+      "name": "Deep Graph Persistence",
+      "family": "topologie_poids",
+      "type": "research_code",
+      "source_url": "https://github.com/ExplainableML/Deep-Graph-Persistence",
+      "purpose": "Comparer NP à une analyse des chemins entre couches et étudier les limites de la métrique originale.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "not_mathematically_required",
+      "installation_notes": "Requirements historiques : TensorFlow2.12, Torch2.0.1, NumPy1.23.5 et Aleph externe. Ne pas les fusionner au venv moderne. Adapter seulement les primitives utiles après lecture du papier. Licence non renseignée par API et aucun fichier LICENSE à la racine lors de l'inspection.",
+      "role": "selected_research",
+      "locally_tested": false,
+      "license_observed": "unverified",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/ExplainableML/Deep-Graph-Persistence/blob/main/README.md",
+          "blob_sha": "4fa23014a832517651ad6a95e43a1ed93b8b0f49"
+        },
+        {
+          "url": "https://github.com/ExplainableML/Deep-Graph-Persistence/blob/main/requirements.txt",
+          "blob_sha": "f87f57f2ba80883fdfc50abb3de61833bb12febd"
+        },
+        {
+          "url": "https://api.github.com/repos/ExplainableML/Deep-Graph-Persistence/contents/"
+        }
+      ],
+      "group_with": "neural-persistence",
+      "package_names": [],
+      "smoke_test": "Reproduction d'un exemple MLP CPU ; documenter ce qui serait adapté pour CNN, résidus et attention.",
+      "limitations": "L'extension à TruFor ne peut être présentée comme directement établie par les expériences MLP du dépôt."
+    },
+    {
+      "id": "netrep",
+      "name": "NetRep",
+      "family": "geometrie_representations",
+      "type": "python_library",
+      "source_url": "https://github.com/ahwillia/netrep",
+      "purpose": "Distances de formes entre représentations appariées, avec alignement régularisé.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_documented",
+      "installation_notes": "README recommande installation depuis dépôt ; verrouiller un commit. Dépendances NumPy, SciPy, scikit-learn, tqdm. Ajuster l'alignement sur développement et scorer sur données tenues à part. Le zero-padding de dimensions différentes est documenté.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/ahwillia/netrep/blob/main/README.md",
+          "blob_sha": "6594e65ced35557708ba96440142d6d7f3e79cc7"
+        },
+        {
+          "url": "https://github.com/ahwillia/netrep/blob/main/setup.py",
+          "blob_sha": "7f1c55836e9c7330085915882212e6845496026b"
+        }
+      ],
+      "package_names": [
+        "netrep (depuis source vérifiée)"
+      ],
+      "smoke_test": "Invariance à rotation pour alpha=1, comparaison de rangs différents, validation séparée du fit et du score."
+    },
+    {
+      "id": "captum",
+      "name": "Captum",
+      "family": "attribution",
+      "type": "python_library",
+      "source_url": "https://github.com/meta-pytorch/captum",
+      "purpose": "Attribution de couches/neurones et ablation structurée avec une cible forensique définie.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_mandatory_for_local_pytorch",
+      "installation_notes": "Installer captum dans un environnement compatible avec le PyTorch choisi. CPU puis tests des méthodes précises sur MPS ; ne pas supposer chaque méthode compatible avec tous modules personnalisés.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "BSD-3-Clause",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/meta-pytorch/captum/blob/master/README.md",
+          "blob_sha": "3c7001b1c036eae5473ccd6d09688fa0e0dd1d8f"
+        },
+        {
+          "url": "https://captum.ai/api/layer.html"
+        }
+      ],
+      "package_names": [
+        "captum"
+      ],
+      "smoke_test": "LayerFeatureAblation/LayerConductance sur petit modèle ; baseline et cible explicites ; vérifier erreur d'intégration/convergence si applicable.",
+      "limitations": "Attribution et sensibilité locale ne suffisent pas à établir une causalité générale ni une capacité d'élagage sûre."
+    },
+    {
+      "id": "holonomy-lib",
+      "name": "Holonomy Lib",
+      "family": "geometrie_topologie",
+      "type": "python_library",
+      "source_url": "https://github.com/Synoros-io/holonomy_lib",
+      "purpose": "Primitives de graphes, géométrie, topologie et décomposition ; exploration complémentaire ciblée.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_mandatory_torch_backend",
+      "installation_notes": "Version observée 0.8, Python>=3.12, torch>=2.2, NumPy>=1.26, SciPy>=1.11.2. Réduction PH explicitement CPU. Lire licence de la version verrouillée ; aucune intégration MCP de provenance attestée dans README/pyproject actuels. Tests CPU float64 d'abord, MPS opération par opération.",
+      "role": "selected_research",
+      "locally_tested": false,
+      "license_observed": "FSL-1.1-ALv2 pour 0.8 ; releases <=0.7.0 AGPL-3.0-or-later selon README",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/Synoros-io/holonomy_lib/blob/master/README.md",
+          "blob_sha": "4ce9f6689885b96c113c7b3e4aef4c8694114517"
+        },
+        {
+          "url": "https://github.com/Synoros-io/holonomy_lib/blob/master/pyproject.toml",
+          "blob_sha": "5591654383378d289eadf88066642d7fcf4d7555"
+        },
+        {
+          "url": "https://github.com/Synoros-io/holonomy_lib"
+        },
+        {
+          "url": "https://github.com/Synoros-io/holonomy_lib"
+        }
+      ],
+      "package_names": [
+        "holonomy-lib"
+      ],
+      "smoke_test": "Spectre d'un petit graphe et résistance effective contre SciPy ; PH contre Ripser ; vérifier dtypes et backend réel.",
+      "limitations": "Certaines fonctions sont expérimentales ; la bibliothèque signale elle-même des limites de différentiation, transport régularisé et métriques."
+    },
+    {
+      "id": "torch-pruning",
+      "name": "Torch-Pruning",
+      "family": "compression",
+      "type": "python_library",
+      "source_url": "https://github.com/VainF/Torch-Pruning",
+      "purpose": "Supprimer physiquement des groupes de paramètres couplés avec DepGraph ; critères Taylor et autres.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_documented",
+      "installation_notes": "Installer torch-pruning ; autograd doit rester actif pendant construction du graphe de dépendances. Adapter règles pour modules TruFor personnalisés et attributs statiques. Conserver checkpoint original et spécification d'architecture.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/VainF/Torch-Pruning/blob/master/README.md",
+          "blob_sha": "67afb36cbfdfb334c6b5cc132e16e46847ecef01"
+        }
+      ],
+      "package_names": [
+        "torch-pruning"
+      ],
+      "smoke_test": "Élaguer un CNN jouet avec résidu, vérifier formes, sorties et reconstruction du modèle ; ensuite graphe TruFor et dry-run."
+    },
+    {
+      "id": "tensorly",
+      "name": "TensorLy",
+      "family": "factorisation",
+      "type": "python_library",
+      "source_url": "https://github.com/tensorly/tensorly",
+      "purpose": "Décompositions CP/Tucker et opérations tensorielles avec backend NumPy ou PyTorch.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_for_numpy_or_cpu_torch",
+      "installation_notes": "Installer tensorly ; choisir explicitement backend. Valider convergence, reconstruction et stabilité de rang sur CPU avant MPS.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "BSD-3-Clause",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/tensorly/tensorly/blob/main/README.rst",
+          "blob_sha": "52788cf1bdcceae177353196c58d425970be0f93"
+        },
+        {
+          "url": "https://github.com/tensorly/tensorly/blob/main/LICENSE.txt",
+          "blob_sha": "adbbde440dbfad7e6dced7c581b5d6f5bebf20b6"
+        }
+      ],
+      "package_names": [
+        "tensorly"
+      ],
+      "smoke_test": "Tenseur à rang connu ; erreur reconstruction ; comparer coût théorique et latence de l'implémentation."
+    },
+    {
+      "id": "tensorly-torch",
+      "name": "TensorLy-Torch",
+      "family": "factorisation",
+      "type": "python_library",
+      "source_url": "https://github.com/tensorly/torch",
+      "purpose": "Couches PyTorch factorisées, notamment convolutions CP/Tucker.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_mandatory_for_local_pytorch",
+      "installation_notes": "Paquet tensorly-torch, import tltorch. Convertir seulement une copie de couche puis vérifier l'export et la latence de la chaîne réellement exécutée.",
+      "role": "selected_core",
+      "locally_tested": false,
+      "license_observed": "BSD-3-Clause",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/tensorly/torch/blob/main/README.rst",
+          "blob_sha": "899dbaa93997f1800f6d89ac56bdf4198a625762"
+        }
+      ],
+      "package_names": [
+        "tensorly-torch"
+      ],
+      "group_with": "tensorly",
+      "smoke_test": "Convolution factorisée en rang complet puis réduit ; sortie et gradients ; mesurer durée réelle avec synchronisation."
+    },
+    {
+      "id": "torchlens",
+      "name": "TorchLens",
+      "family": "instrumentation",
+      "type": "python_library",
+      "source_url": "https://github.com/johnmarktaylor91/torchlens",
+      "purpose": "Tracer opérations, activations et gradients ; graphes et interventions.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_mandatory",
+      "installation_notes": "Version observée 3.0.3 : Python>=3.10, PyTorch conditionné par Python. Graphviz système pour dessin ; éviter extras non nécessaires. Tester sur petite entrée, avec résumés au fil de l'eau ; ne pas stocker toutes activations en RAM.",
+      "role": "optional_later",
+      "locally_tested": false,
+      "license_observed": "Apache-2.0",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/johnmarktaylor91/torchlens/blob/main/README.md",
+          "blob_sha": "461ad2d6484f3fb98dbb952bb27354304763a28e"
+        },
+        {
+          "url": "https://github.com/johnmarktaylor91/torchlens/blob/main/pyproject.toml",
+          "blob_sha": "4fdbb10dc8ec34807814cce004d462bf2f47f04b"
+        }
+      ],
+      "package_names": [
+        "torchlens"
+      ],
+      "smoke_test": "Parité sans instrumentation ; contrôle nombre/shapes des nœuds ; comparaison hooks PyTorch/NNsight ; budget mémoire."
+    },
+    {
+      "id": "channelexplorer",
+      "name": "ChannelExplorer",
+      "family": "visualisation",
+      "type": "python_web_project",
+      "source_url": "https://github.com/rahatzamancse/ChannelExplorer",
+      "purpose": "Référence ou pilote d'interface de cartes d'activations et projections de canaux.",
+      "mac_status": "unverified",
+      "cuda_requirement": "optional_tf_extra_requests_cuda",
+      "installation_notes": "pyproject actuel Python>=3.12,<3.13 ; Redis documenté. Si installé, choisir [torch] dans environnement isolé ; pas [tf] ni [all] (tensorflow[and-cuda]). Aucun LICENSE racine observé : ne pas incorporer code/front-end à l'archive sans clarifier.",
+      "role": "optional_later",
+      "locally_tested": false,
+      "license_observed": "unverified",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/rahatzamancse/ChannelExplorer/blob/main/README.md",
+          "blob_sha": "621ec597932483653730829278e1f1aa1d52c35a"
+        },
+        {
+          "url": "https://github.com/rahatzamancse/ChannelExplorer/blob/main/pyproject.toml",
+          "blob_sha": "31fc63f8c98590101bb05263300521e102d2adbd"
+        },
+        {
+          "url": "https://api.github.com/repos/rahatzamancse/ChannelExplorer/contents/"
+        }
+      ],
+      "package_names": [
+        "channelexplorer[torch]"
+      ],
+      "smoke_test": "Petit CNN local ; contrôle des exports et correspondance images/canaux ; tester dépendance Redis.",
+      "limitations": "Une démo pré-calculée ne prouve pas analyse dynamique de TruFor."
+    },
+    {
+      "id": "sigma",
+      "name": "Sigma.js",
+      "family": "visualisation",
+      "type": "javascript_library",
+      "source_url": "https://github.com/jacomyal/sigma.js",
+      "purpose": "Rendu WebGL de graphes avec niveaux de détail et sélection.",
+      "mac_status": "documented",
+      "cuda_requirement": "none",
+      "installation_notes": "Installer sigma et graphology dans le projet UI si un atlas personnalisé est réalisé. Les coordonnées, mesures et arêtes viennent du backend scientifique.",
+      "role": "optional_later",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/jacomyal/sigma.js/blob/main/README.md",
+          "blob_sha": "520969fdd3bc5d4154dcc7a34c36ecb4c3f51dab"
+        }
+      ],
+      "package_names": [
+        "sigma",
+        "graphology"
+      ],
+      "smoke_test": "Graphes synthétiques puis petit export réel ; légendes des types d'arêtes et valeurs manquantes."
+    },
+    {
+      "id": "graphology",
+      "name": "Graphology",
+      "family": "graphes",
+      "type": "javascript_library",
+      "source_url": "https://github.com/graphology/graphology",
+      "purpose": "Modèle de graphe JS/TS et algorithmes ; backend de données de Sigma.",
+      "mac_status": "documented",
+      "cuda_requirement": "none",
+      "installation_notes": "Ne pas confondre rendu Sigma et calcul de centralité ; identifier exactement métrique, graphe et pondération.",
+      "role": "optional_later",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/graphology/graphology/blob/master/README.md",
+          "blob_sha": "33bc28e64417ae7893ce0416a5b9bb41ef8995b3"
+        }
+      ],
+      "package_names": [
+        "graphology"
+      ],
+      "group_with": "sigma",
+      "smoke_test": "Petit graphe dirigé et non dirigé à centralités connues ; contrôler conventions des poids."
+    },
+    {
+      "id": "mlx",
+      "name": "MLX",
+      "family": "acceleration_apple",
+      "type": "array_framework",
+      "source_url": "https://github.com/ml-explore/mlx",
+      "purpose": "Calcul Apple Silicon et kernels Metal ; option si utile au portage RTD.",
+      "mac_status": "documented",
+      "cuda_requirement": "not_on_mac_cuda_linux_extra_optional",
+      "installation_notes": "Sur macOS Apple Silicon, paquet mlx. Ne pas installer extra [cuda]. Préférer MPS si l'ajout de MLX ne produit aucun avantage mesuré ; tester les conversions PyTorch/MLX plutôt que supposer zero-copy.",
+      "role": "optional_later",
+      "locally_tested": false,
+      "license_observed": "MIT",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/ml-explore/mlx/blob/main/README.md",
+          "blob_sha": "fb30a24f2ce87d6f81822fc51e01c9fb6d38de28"
+        }
+      ],
+      "package_names": [
+        "mlx"
+      ],
+      "smoke_test": "Détecter Apple Silicon ; opération CPU/GPU et synchronisation ; contrôle précision, copies et latence."
+    },
+    {
+      "id": "pytorch-metal-skill",
+      "name": "Skill Metal de PyTorch",
+      "family": "acceleration_apple",
+      "type": "reference_skill",
+      "source_url": "https://github.com/pytorch/pytorch",
+      "purpose": "Guide officiel de développement des opérateurs MPS/Metal dans PyTorch.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "none_for_apple_target",
+      "installation_notes": "Source .agents/skills/metal-kernel/SKILL.md vérifiée. Une grande partie concerne le dépôt PyTorch lui-même ; utiliser comme référence ciblée sans imposer de reconstruire PyTorch. Lire API compile_shader de la version installée.",
+      "role": "optional_later",
+      "locally_tested": false,
+      "license_observed": "unverified",
+      "upstream_archived": null,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/pytorch/pytorch/blob/main/.agents/skills/metal-kernel/SKILL.md",
+          "blob_sha": "83f7e36665243cb4db941a671419b61440a07f89"
+        }
+      ],
+      "package_names": [],
+      "smoke_test": "Compiler un kernel élémentaire seulement sur le Mac cible ; comparer au CPU, puis enregistrer tests/skips explicites."
+    },
+    {
+      "id": "awesome-tda",
+      "name": "Awesome TDA",
+      "family": "bibliographie",
+      "type": "curated_reference",
+      "source_url": "https://github.com/FatemehTarashi/awesome-tda",
+      "purpose": "Index de littérature, cours, algorithmes et bibliothèques TDA.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "not_applicable",
+      "installation_notes": "Conserver lien/commit, puis consulter les publications primaires pour justifier les méthodes. Aucun runtime à installer.",
+      "role": "selected_reference",
+      "locally_tested": false,
+      "license_observed": "CC0-1.0",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/FatemehTarashi/awesome-tda/blob/master/README.md",
+          "blob_sha": "d80432e6ca9496983db733fb73808edd97c77dc0"
+        }
+      ],
+      "package_names": []
+    },
+    {
+      "id": "awesome-topology-images",
+      "name": "Awesome Topology-Driven Deep Image Analysis",
+      "family": "bibliographie",
+      "type": "curated_reference",
+      "source_url": "https://github.com/HuXiaoling/awesome-topology-driven-image-analysis",
+      "purpose": "Index de publications topologie et analyse d'images, dont segmentation.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "not_applicable",
+      "installation_notes": "Conserver lien/commit ; citer les travaux originaux effectivement employés. Ne pas traiter l'index comme preuve d'efficacité sur TruFor.",
+      "role": "selected_reference",
+      "locally_tested": false,
+      "license_observed": "unverified",
+      "upstream_archived": false,
+      "verification_evidence": [
+        {
+          "url": "https://github.com/HuXiaoling/awesome-topology-driven-image-analysis/blob/main/README.md",
+          "blob_sha": "5484a4f48ba1825a961ee94bd0bb1e6ad4397801"
+        }
+      ],
+      "package_names": []
+    },
+    {
+      "id": "rtd-reference",
+      "name": "RTD — source de référence",
+      "family": "topologie_representations",
+      "type": "research_code",
+      "source_url": "https://github.com/IlyaTrofimov/RTD",
+      "purpose": "Définition et référence historique de comparaison topologique appariée.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "historical_ripserplusplus_cuda",
+      "installation_notes": "Ne pas installer le requirements historique. Développer une référence CPU puis un chemin MPS/Metal selon le cahier des charges.",
+      "role": "selected_research",
+      "package_names": [],
+      "source_commit": "f47c99e4784173b8b43441b61f71f9d585f85d52",
+      "license_observed": "unverified; GitHub metadata license:null",
+      "verification_evidence": [
+        {
+          "url": "https://github.com/IlyaTrofimov/RTD/blob/f47c99e4784173b8b43441b61f71f9d585f85d52/rtd/barcodes.py"
+        }
+      ],
+      "limitations": "Ne pas remplacer la filtration spécifique par une distance de diagrammes indépendants.",
+      "locally_tested": false,
+      "upstream_archived": null
+    },
+    {
+      "id": "rtd-ae-reference",
+      "name": "RTD-AE — source et extension différentiable",
+      "family": "topologie_apprentissage",
+      "type": "research_code",
+      "source_url": "https://github.com/danchern97/RTD_AE",
+      "purpose": "Perte topologique différentiable et stratégies publiées de réduction dimensionnelle.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "historical_cuda_ripserzeros",
+      "installation_notes": "Branche séparée après RTD validée. Exige indices critiques et tests des gradients ; backend CPU combinatoire possible, à implémenter et qualifier.",
+      "role": "selected_research",
+      "package_names": [],
+      "source_commit": "714d1b78c6afa976229a08210e3870db4c69f794",
+      "license_observed": "unverified; GitHub metadata license:null",
+      "verification_evidence": [
+        {
+          "url": "https://github.com/danchern97/RTD_AE/blob/714d1b78c6afa976229a08210e3870db4c69f794/src/rtd.py"
+        }
+      ],
+      "limitations": "Un gradient modifié des auteurs doit être distingué du gradient exact de la valeur RTD.",
+      "locally_tested": false,
+      "upstream_archived": null
+    },
+    {
+      "id": "giotto-ph",
+      "name": "Giotto-PH",
+      "family": "moteur_persistance",
+      "type": "python_cpp_library",
+      "source_url": "https://github.com/giotto-ai/giotto-ph",
+      "purpose": "Persistance CPU parallèle ; candidat pour les arêtes critiques de RTD-AE.",
+      "mac_status": "unverified",
+      "cuda_requirement": "none_mandatory",
+      "installation_notes": "Qualifier build/wheel Mac et API gph.ripser_parallel. return_generators et collapse_edges ne sont pas combinables dans la source inspectée.",
+      "role": "optional_later",
+      "package_names": [
+        "giotto-ph"
+      ],
+      "source_commit": "21397fcefe2164f3f95f2c34ed494d7946e31998",
+      "license_observed": "AGPL-3.0",
+      "verification_evidence": [
+        {
+          "url": "https://github.com/giotto-ai/giotto-ph/blob/21397fcefe2164f3f95f2c34ed494d7946e31998/gph/python/ripser_interface.py"
+        }
+      ],
+      "limitations": "Entrées du moteur converties float32 ; ne pas annoncer un oracle float64 intégral.",
+      "locally_tested": false,
+      "upstream_archived": null
+    },
+    {
+      "id": "ripserplusplus-reference",
+      "name": "Ripser++ — référence algorithmique",
+      "family": "moteur_persistance",
+      "type": "research_code",
+      "source_url": "https://github.com/simonzhang00/ripser-plusplus",
+      "purpose": "Étudier la parallélisation, les paires apparentes et la répartition CPU/GPU.",
+      "mac_status": "reference_only",
+      "cuda_requirement": "required_for_original_runtime",
+      "installation_notes": "Lire les publications et sources ; ne pas installer CUDA. S’inspirer des principes pour un backend Apple séparé.",
+      "role": "selected_reference",
+      "package_names": [],
+      "license_observed": "verify_at_selected_commit",
+      "verification_evidence": [
+        {
+          "url": "https://github.com/simonzhang00/ripser-plusplus"
+        }
+      ],
+      "limitations": "Les accélérations NVIDIA publiées ne prédisent pas les performances Apple.",
+      "locally_tested": false,
+      "upstream_archived": null
+    }
+  ],
+  "local_components": [
+    {
+      "id": "rtd-metal",
+      "name": "Neural Atlas topology engine",
+      "status": "included",
+      "capabilities": [
+        "Persistent homology in H0 and H1",
+        "RTD for matched observations",
+        "RTD-AE training and inference"
+      ]
+    },
+    {
+      "id": "neural-atlas-interface",
+      "name": "Neural Atlas evidence reader",
+      "status": "included",
+      "capabilities": [
+        "Inspect activations, interventions, maps and graphs",
+        "Verify exported evidence by digest"
+      ]
+    }
+  ]
+}

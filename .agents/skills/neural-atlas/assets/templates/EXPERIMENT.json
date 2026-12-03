@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "run_id": "template-not-executed",
+  "status": "planned",
+  "provenance": "synthetic",
+  "hypothesis": "À renseigner avant l’exécution.",
+  "model": {
+    "code_commit": null,
+    "checkpoint_sha256": null,
+    "variant": null
+  },
+  "data": {
+    "manifest_sha256": null,
+    "split": null,
+    "paired_ids_artifact": null
+  },
+  "execution": {
+    "device_requested": null,
+    "device_effective": null,
+    "dtype": null,
+    "seed": null,
+    "command": null
+  },
+  "outputs": [],
+  "limitations": [
+    "Modèle de fichier : aucune expérience exécutée."
+  ],
+  "notes": "Remplacer les champs inconnus seulement par des valeurs observées ; créer un run_id unique."
+}

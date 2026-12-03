@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Neural Atlas session state v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_name",
+    "current_phase",
+    "status",
+    "created_at",
+    "updated_at",
+    "artifacts",
+    "phase_evidence_ids",
+    "acceptance_checks",
+    "next_actions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "current_phase": {
+      "enum": [
+        "installation",
+        "rtd",
+        "integration",
+        "research"
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "running",
+        "passed",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "atlas_root_hint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dirty": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Portable relative path inside ATLAS_ROOT; runtime validator checks confinement."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "provenance": {
+            "enum": [
+              "observed",
+              "synthetic",
+              "reference"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "installation",
+              "rtd",
+              "integration",
+              "research"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "phase_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "acceptance_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "evidence_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "passed",
+              "blocked",
+              "failed",
+              "not_applicable"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blockers": {
+      "type": "array"
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resume_command": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "phase_history": {
+      "type": "array"
+    },
+    "pack_root_hint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

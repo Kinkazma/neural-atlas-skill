@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "neural-topology",
+  "version": "0.1.2",
+  "description": "Compute persistent homology of point clouds and graphs, compare aligned representations with RTD, and train RTD-AE embeddings with local CPU or Metal computation.",
+  "keywords": [
+    "persistent homology",
+    "topological data analysis",
+    "point clouds",
+    "representation comparison",
+    "dimensionality reduction",
+    "RTD",
+    "RTD-AE",
+    "Metal"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Neural Topology",
+        "shortDescription": "Topologie des données",
+        "longDescription": "Calcule les diagrammes de persistance de nuages de points ou de graphes, compare des représentations appariées avec RTD et apprend des représentations de faible dimension avec RTD-AE. Les calculs s’exécutent localement sur CPU ou sur le GPU Apple.",
+        "category": "Productivity",
+        "defaultPrompt": "Calcule la persistance H0 et H1 de ces données et explique la portée des classes observées."
+      }
+    }
+  }
+}

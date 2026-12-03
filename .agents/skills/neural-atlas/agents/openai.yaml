@@ -1,0 +1,6 @@
+interface:
+  display_name: "Neural Atlas"
+  short_description: "Inspect and optimize neural networks"
+  default_prompt: "Use $neural-atlas to study this network. Capture the reference outputs, test a specific change with a control, and link the evidence."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <title>Similarité des réponses · TruFor original</title>
+  <style>
+    :root { font: 16px/1.5 system-ui,sans-serif; color: #173432; background: #f4f4ec; }
+    * { box-sizing: border-box; }
+    body { padding: 0; margin: 0; }
+    main { width: min( calc(100% - 28px), 1080px); margin: 22px auto; }
+    h1 { font: 500 clamp(1.8rem,4vw,3rem) Georgia,serif; margin: 0; }
+    p { margin: 5px 0 12px; max-width: 76ch; }
+    #graph { width: 100%; height: min(56vh,520px); min-height: 310px; background: #fffefa; border: 1px solid #cfd9d1; border-radius: 8px; position: relative; }
+    #counts, #node-info { min-height: 2em; }
+    .toolbar { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    select { font: inherit; padding:4px; }
+    .positive { color:#15796b; }
+    .negative { color:#a54d3e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Similarité des réponses du réseau</h1>
+  <p>Chaque nœud représente un site capturé. Les arêtes portent des corrélations de Pearson entre les réponses de <!--COUNT--> paires originale-retouche, dans et hors masque.</p>
+  <p class="toolbar"><label>Seuil de |r| <select id="threshold"><option value="0.4">0,4</option><option value="0.6" selected>0,6</option><option value="0.8">0,8</option></select></label>
+  <span><strong class="positive">Positif</strong> · <strong class="negative">Négatif</strong></span></p>
+  <div id="graph" aria-label="Graphe de similarité signé"></div>
+  <p id="counts" aria-live="polite"></p>
+  <label>Site <select id="site"></select></label>
+  <p id="node-info" aria-live="polite"></p>
+  <pre id="proof" hidden></pre>
+</main>
+<script src="data.js"></script>
+<script src="graph.bundle.js"></script>
+</body>
+</html>

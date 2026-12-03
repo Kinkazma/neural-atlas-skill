@@ -1,0 +1,16 @@
+captum==0.9.0
+giotto-ph==0.2.4
+jsonschema==4.26.0
+netrep @ git+https://github.com/ahwillia/netrep.git@0186b8a77ec1ebaf541cc8f7173cb2556df8a8f0
+nnsight==0.8.4
+numpy==2.4.6
+persim==0.4.1
+ripser==0.6.15
+scikit-learn==1.9.1
+scipy==1.17.1
+tensorly==0.10.0
+tensorly-torch==0.5.0
+torch==2.8.0
+torch-pruning==1.6.1
+torchlens==3.0.3
+torchvision==0.23.0

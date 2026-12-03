@@ -1,0 +1,20 @@
+{
+  "name": "neural-atlas-local",
+  "interface": {
+    "displayName": "Neural Atlas"
+  },
+  "plugins": [
+    {
+      "name": "neural-topology",
+      "source": {
+        "source": "local",
+        "path": "./plugins/neural-topology"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

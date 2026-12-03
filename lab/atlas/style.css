@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f4ee;
+  --panel: #fffefb;
+  --ink: #162f30;
+  --muted: #4c6160;
+  --line: #ced8d1;
+  --teal: #11675f;
+  --accent: #ffdd84;
+  font-family: 'Avenir Next', Avenir, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 14px; }
+.wrap { width: min(calc(100% - 40px), 1300px); margin: auto; }
+.masthead { color: #fbf8e9; background: #143738; padding: 28px 0 31px; }
+.brand-row, .context, .graph-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.brand { font-weight: 800; letter-spacing: .19em; font-size: 13px; }
+.provenance { border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 6px 11px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-family: Georgia, serif; font-size: clamp(40px, 5.2vw, 66px); font-weight: 500; line-height: 1; margin: 12px 0; }
+h2 { font-family: Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1.2; }
+h3 { font-size: 14px; }
+p { line-height: 1.55; }
+.controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 25px; }
+label { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 5px; font-weight: 650; }
+select, button { font: inherit; }
+select { max-width: 100%; background: var(--panel); border: 1px solid #aabbb3; border-radius: 4px; color: var(--ink); padding: 8px; }
+.controls select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.context { padding: 19px 0; color: var(--muted); }
+.context a { flex-shrink: 0; }
+a { color: var(--teal); text-underline-offset: 3px; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; padding-bottom: 36px; }
+.panel { min-width: 0; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+.panel-head { padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.panel-head p, .empty, .meta { color: var(--muted); font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+th { color: var(--muted); font-weight: 650; white-space: nowrap; }
+tr.selected { background-color: #e0eee6; }
+canvas { display: block; width: 100%; }
+.graph-plot { max-width: 820px; height: 236px; margin: 12px auto; }
+button.channel { text-align: left; color: var(--teal); border: 0; padding: 3px 0; background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #ba6403; outline-offset: 2px; }
+.metric-name { font-weight: 650; }
+.metric-value { line-height: 1.1; font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { background: #edf2ed; padding: 9px 11px; border-radius: 4px; overflow-wrap: anywhere; }
+.stat p + p { margin-top: 5px; }
+.comparison { margin-bottom: 14px; }
+.comparison table, .run-metrics { margin-top: 4px; }
+.spatial-group { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin: 9px 0; }
+.spatial-group canvas { width: min(145px, 38vw); }
+.wide { grid-column: 1 / -1; }
+details { margin-top: 12px; border-top: 1px solid var(--line); padding: 10px 0 0; }
+summary { font-weight: 650; cursor: pointer; }
+code { overflow-wrap: anywhere; }
+ul { padding-left: 20px; }
+.metric-definition { margin-top: 10px; }
+.barcode { max-width: 800px; }
+#topology-panel select { min-width: 140px; }
+@media (max-width: 780px) {
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+  .context { align-items: flex-start; }
+}
+@media (max-width: 410px) {
+  .wrap { width: calc(100% - 22px); }
+  .panel { padding: 14px 12px; }
+  .stat-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 506" width="680" height="506" lang="en" role="img" aria-labelledby="description">
+  <desc id="description">Eight stages of the Neural Atlas protocol. A contradictory development result can lead from verification at stage 7 back to the hypothesis at stage 4.</desc>
+  <rect x="0" y="0" width="680" height="506" fill="white" />
+  <g fill="none" stroke="#000000" stroke-width="1.05" stroke-linecap="square" stroke-linejoin="miter">
+    <polyline points="110,38 110,50.5" />
+    <polyline points="340,38 340,50.5" />
+    <polyline points="570,38 570,50.5" />
+    <polyline points="110,50.5 570,50.5" />
+    <polyline points="171.0,50.5 171.0,65" />
+    <polyline points="171.0,100.0 171.0,113.5" />
+    <polyline points="171.0,148.5 171.0,162.0" />
+    <polyline points="171.0,197.0 171.0,210.5" />
+    <polyline points="171.0,245.5 171.0,259.0" />
+    <polyline points="171.0,294.0 171.0,307.5" />
+    <polyline points="171.0,342.5 171.0,356.0" />
+    <polyline points="171.0,391.0 171.0,404.5" />
+    <polyline points="353,179.5 313,179.5" />
+    <polyline points="516.0,310 516.0,283" />
+    <polyline points="313,422.0 353,422.0" />
+    <polyline points="29,373.5 19,373.5 19,228.0 29,228.0" stroke-dasharray="3 2.8" stroke-linecap="butt" id="feedback-7-to-4" />
+    <polyline points="23,65 8,65 8,439.5 23,439.5" />
+    <polyline points="8,439.5 8,466 29,466" />
+    <polyline points="29,497 65,497" stroke-dasharray="3 2.8" stroke-linecap="butt" id="feedback-key" />
+  </g>
+  <g fill="white" stroke="#000000" stroke-width="1.05">
+    <rect id="input-1" x="1" y="1" width="218" height="37" />
+    <rect id="input-2" x="231" y="1" width="218" height="37" />
+    <rect id="input-3" x="461" y="1" width="218" height="37" />
+    <rect id="stage-1" x="29" y="65.0" width="284" height="35" />
+    <rect id="stage-2" x="29" y="113.5" width="284" height="35" />
+    <rect id="stage-3" x="29" y="162.0" width="284" height="35" />
+    <rect id="stage-4" x="29" y="210.5" width="284" height="35" />
+    <rect id="stage-5" x="29" y="259.0" width="284" height="35" />
+    <rect id="stage-6" x="29" y="307.5" width="284" height="35" />
+    <rect id="stage-7" x="29" y="356.0" width="284" height="35" />
+    <rect id="stage-8" x="29" y="404.5" width="284" height="35" />
+    <rect id="instruments" x="353" y="65" width="326" height="218" />
+    <line x1="353" y1="90" x2="679" y2="90" stroke-width="0.75" />
+    <rect id="services" x="353" y="310" width="326" height="59" />
+    <rect id="report" x="353" y="384.5" width="326" height="55" />
+    <rect id="provenance" x="29" y="449" width="650" height="35" />
+    <line x1="240" y1="449" x2="240" y2="484" stroke-width="0.75" />
+  </g>
+  <g fill="#000000" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+    <text x="110" y="15.8" font-size="14.4" font-weight="bold" text-anchor="middle">Research project</text>
+    <text x="110" y="30.5" font-size="11.9" font-weight="normal" text-anchor="middle">Weights, corpus, objective and budget</text>
+    <text x="340" y="15.8" font-size="14.4" font-weight="bold" text-anchor="middle">Agent protocol</text>
+    <text x="340" y="30.5" font-size="11.9" font-weight="normal" text-anchor="middle">Instructions and decision criteria</text>
+    <text x="570" y="15.8" font-size="14.4" font-weight="bold" text-anchor="middle">Laboratory qualification</text>
+    <text x="570" y="30.5" font-size="11.9" font-weight="normal" text-anchor="middle">Installation, RTD and integration</text>
+    <text x="38" y="80.0" font-size="14.6" font-weight="bold" text-anchor="start">1. Establish the baseline</text>
+    <text x="38" y="93.6" font-size="11.8" font-weight="normal" text-anchor="start">Reproduce the model outputs.</text>
+    <text x="38" y="128.5" font-size="14.6" font-weight="bold" text-anchor="start">2. Map the network</text>
+    <text x="38" y="142.1" font-size="11.8" font-weight="normal" text-anchor="start">Identify modules, channels and activations.</text>
+    <text x="38" y="177.0" font-size="14.6" font-weight="bold" text-anchor="start">3. Measure representations</text>
+    <text x="38" y="190.6" font-size="11.8" font-weight="normal" text-anchor="start">Compare the same sites on the same inputs.</text>
+    <text x="38" y="225.5" font-size="14.6" font-weight="bold" text-anchor="start">4. Formulate a hypothesis</text>
+    <text x="38" y="239.1" font-size="11.8" font-weight="normal" text-anchor="start">Specify the expected change in output.</text>
+    <text x="38" y="274.0" font-size="14.6" font-weight="bold" text-anchor="start">5. Test by intervention</text>
+    <text x="38" y="287.6" font-size="11.8" font-weight="normal" text-anchor="start">Controlled ablation and activation patching.</text>
+    <text x="38" y="322.5" font-size="14.6" font-weight="bold" text-anchor="start">6. Select a transformation</text>
+    <text x="38" y="336.1" font-size="11.8" font-weight="normal" text-anchor="start">Prune or factorize a candidate.</text>
+    <text x="38" y="371.0" font-size="14.6" font-weight="bold" text-anchor="start">7. Verify the candidate</text>
+    <text x="38" y="384.6" font-size="11.8" font-weight="normal" text-anchor="start">Fidelity, annotations, latency and memory.</text>
+    <text x="38" y="419.5" font-size="14.6" font-weight="bold" text-anchor="start">8. Report the results</text>
+    <text x="38" y="433.1" font-size="11.8" font-weight="normal" text-anchor="start">Record limitations and resumption details.</text>
+    <text x="365" y="82.5" font-size="15" font-weight="bold" text-anchor="start">Measurement instruments</text>
+    <text x="365" y="104" font-size="12.7" font-weight="bold" text-anchor="start">Activity and attribution</text>
+    <text x="365" y="117" font-size="11.8" font-weight="normal" text-anchor="start">PyTorch, NNsight, TorchLens, Captum</text>
+    <text x="365" y="135" font-size="12.7" font-weight="bold" text-anchor="start">Representational geometry</text>
+    <text x="365" y="148" font-size="11.8" font-weight="normal" text-anchor="start">CKA, NetRep, Holonomy Lib</text>
+    <text x="365" y="166" font-size="12.7" font-weight="bold" text-anchor="start">Persistent homology</text>
+    <text x="365" y="179" font-size="11.8" font-weight="normal" text-anchor="start">Ripser.py, giotto-ph, Persim</text>
+    <text x="365" y="197" font-size="12.7" font-weight="bold" text-anchor="start">Representation topology</text>
+    <text x="365" y="210" font-size="11.8" font-weight="normal" text-anchor="start">RTD, RTD-AE</text>
+    <text x="365" y="228" font-size="12.7" font-weight="bold" text-anchor="start">Weights and factorization</text>
+    <text x="365" y="241" font-size="11.8" font-weight="normal" text-anchor="start">Neural Persistence, DGP, SVD, TensorLy</text>
+    <text x="365" y="259" font-size="12.7" font-weight="bold" text-anchor="start">Graph exploration</text>
+    <text x="365" y="272" font-size="11.8" font-weight="normal" text-anchor="start">ChannelExplorer, Graphology, Sigma.js</text>
+    <text x="365" y="326" font-size="14.6" font-weight="bold" text-anchor="start">Laboratory services</text>
+    <text x="365" y="341" font-size="11.9" font-weight="normal" text-anchor="start">Pulsar, Jupyter and Context7</text>
+    <text x="365" y="355" font-size="11.9" font-weight="normal" text-anchor="start">Topological computations on CPU and Metal</text>
+    <text x="365" y="400.5" font-size="14.6" font-weight="bold" text-anchor="start">Presentation</text>
+    <text x="365" y="415.5" font-size="11.9" font-weight="normal" text-anchor="start">HTML atlas, maps and graphs</text>
+    <text x="365" y="429.5" font-size="11.9" font-weight="normal" text-anchor="start">Measurements and interventions linked to evidence</text>
+    <text x="38" y="472.4" font-size="14.1" font-weight="bold" text-anchor="start">Traceability across all stages</text>
+    <text x="251" y="463.4" font-size="11.8" font-weight="normal" text-anchor="start">Case identifiers, commands, decisions and rejected experiments.</text>
+    <text x="251" y="477.2" font-size="11.8" font-weight="normal" text-anchor="start">Configurations, results and SHA-256 file digests.</text>
+    <text x="73" y="501" font-size="11.8" font-weight="normal" text-anchor="start">The hypothesis may be revisited if a check on development data contradicts its prediction.</text>
+  </g>
+  <g fill="#000000">
+    <polygon points="171.00,65.00 168.30,58.80 173.70,58.80" />
+    <polygon points="171.00,113.50 168.30,107.30 173.70,107.30" />
+    <polygon points="171.00,162.00 168.30,155.80 173.70,155.80" />
+    <polygon points="171.00,210.50 168.30,204.30 173.70,204.30" />
+    <polygon points="171.00,259.00 168.30,252.80 173.70,252.80" />
+    <polygon points="171.00,307.50 168.30,301.30 173.70,301.30" />
+    <polygon points="171.00,356.00 168.30,349.80 173.70,349.80" />
+    <polygon points="171.00,404.50 168.30,398.30 173.70,398.30" />
+    <polygon points="313.00,179.50 319.20,176.80 319.20,182.20" />
+    <polygon points="516.00,283.00 518.70,289.20 513.30,289.20" />
+    <polygon points="353.00,422.00 346.80,424.70 346.80,419.30" />
+    <polygon points="29.00,228.00 22.80,230.70 22.80,225.30" />
+    <polygon points="65.00,497.00 58.80,499.70 58.80,494.30" />
+  </g>
+</svg>

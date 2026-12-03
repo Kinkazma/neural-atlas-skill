@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'; style-src 'sha256-w47c7yc0MwW1xBywaXlCTAuS0+fov5Tf8Qz7DX/Cgfc='; script-src 'sha256-WuLGYkAcouBHxP2BA52PO3WRi+enJQF5xWsGufZDAaE='">
+  <link rel="icon" href="data:,">
+  <title>TruFor original · Neural Atlas</title>
+  <style>:root {
+  color-scheme: light;
+  --paper: #f5f3eb;
+  --panel: #fffefa;
+  --ink: #18302f;
+  --muted: #4a5b58;
+  --line: #ced8cf;
+  --teal: #14695e;
+  --gold: #ffe3a6;
+  font: 15px/1.55 'Avenir Next', Avenir, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+.wrap { width: min(calc(100% - 36px), 1300px); margin: auto; }
+.masthead { color: #fffbe8; background: #153637; padding: 22px 0 26px; }
+.brand { color: var(--gold); font-weight: 670; font-size: .85rem; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 500; line-height: 1.2; }
+h1 { font-size: clamp(2.3rem, 5vw, 4.35rem); margin: .15em 0 .17em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); margin-bottom: .25em; }
+h3 { font-size: 1.38rem; margin-bottom: .3em; }
+p + p { margin-top: 7px; }
+a { color: var(--teal); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #b56a0b; outline-offset: 3px; }
+.view-nav { background: #e9eee6; border-bottom: 1px solid var(--line); }
+.view-nav .wrap { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.view-nav a { padding: 9px 5px 7px; border-bottom: 3px solid transparent; font-weight: 650; text-decoration: none; }
+.view-nav a[aria-current="page"] { border-color: #14695e; color: var(--ink); }
+main { padding-bottom: 30px; }
+[data-view] { padding: 20px 0 6px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 15px 18px;
+  margin: 12px 0 0;
+  min-width: 0;
+}
+.case { padding: 0; overflow: hidden; }
+.case img { display: block; width: 100%; height: auto; background: #e3e8df; }
+.case figcaption { padding: 10px 15px; color: var(--muted); font-size: .87rem; }
+section > p, .scope, .empty { color: var(--muted); }
+.marker-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.marker-row span { background: #e9f0e9; padding: 4px 9px; border-radius: 4px; font-size: .87rem; }
+.metrics { width: 100%; border-collapse: collapse; }
+.metrics th, .metrics td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.metrics th { font-size: .87rem; color: var(--muted); font-weight: 670; }
+.metrics tbody tr:last-child td { border-bottom: none; }
+.metrics .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+.split-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.proof { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .87rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px 15px; align-items: end; margin: 9px 0; }
+.filter-bar label { display: grid; gap: 2px; color: var(--muted); font-size: .87rem; font-weight: 650; }
+.filter-bar select { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid #aabbb0; padding: 4px 7px; border-radius: 4px; max-width: 100%; }
+.chart { width: 100%; max-width: 930px; height: auto; margin: 12px auto; display: block; }
+.lineage { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+.lineage div { border-left: 3px solid var(--teal); background: #e9f0e9; padding: 8px 10px; overflow-wrap: anywhere; }
+.lineage strong { display: block; }
+.lineage p { font-size: .87rem; }
+details + details { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+summary { cursor: pointer; font-weight: 650; color: var(--teal); }
+code, .break { overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .split-cards { grid-template-columns: 1fr; }
+  .lineage { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 410px) {
+  .wrap { width: calc(100% - 20px); }
+  .card { padding: 12px; }
+  .case { padding: 0; }
+  .filter-bar { gap: 7px; }
+}
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="../../atlas/index.html" class="brand">Neural Atlas</a>
+      <h1>TruFor original</h1>
+      <p>Lecteur d’une étude appariée</p>
+    </div>
+  </header>
+  <nav class="view-nav" aria-label="Vues de l’étude">
+    <div class="wrap"><a href="#cohorte">Cohorte</a><a href="#architecture">Architecture</a><a href="#activations">Activations</a><a href="#topologie">Topologie</a><a href="#interventions">Interventions</a><a href="#chirurgie">Chirurgie</a><a href="#execution">Exécution</a></div>
+  </nav>
+  <main class="wrap"><section id="cohorte" data-view><h2>Cohorte</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section><section id="architecture" data-view><h2>Architecture</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section><section id="activations" data-view><h2>Activations</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section><section id="topologie" data-view><h2>Topologie</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section><section id="interventions" data-view><h2>Interventions</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section><section id="chirurgie" data-view><h2>Chirurgie</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section><section id="execution" data-view><h2>Exécution</h2><p>Ouvrez un export apparié avec la commande <code>lab/atlas-lab paired --help</code>.</p></section></main>
+  <script>"use strict";
+
+const tabs = [...document.querySelectorAll(".view-nav a")];
+const views = [...document.querySelectorAll("[data-view]")];
+const barcode = document.querySelector("[data-barcode]");
+const intervals = barcode ? JSON.parse(barcode.dataset.barcode) : null;
+const number = new Intl.NumberFormat("fr", {maximumSignificantDigits: 4});
+
+function drawBarcode() {
+  if (!barcode || barcode.closest("[data-view]").hidden) return;
+  const site = barcode.querySelector("[data-barcode-site]").value;
+  const region = barcode.querySelector("[data-barcode-region]").value;
+  const direction = Number(barcode.querySelector("[data-barcode-direction]").value);
+  const status = barcode.querySelector("[data-barcode-status]");
+  const canvas = barcode.querySelector("[data-barcode-canvas]");
+  const dataset = intervals[site]?.[region];
+  const result = dataset?.directions[direction];
+  canvas.hidden = !result?.bars.length;
+  if (!result) {
+    status.textContent = "Calcul absent pour cette sélection.";
+    return;
+  }
+  const score = result.score === null ? "indisponible" : number.format(result.score);
+  status.textContent = `${dataset.n} paires · ${result.bars.length} intervalle(s) H1 · somme des durées ${score} · ${dataset.backend}`;
+  if (canvas.hidden) return;
+
+  const endpoints = Object.values(intervals[site]).flatMap((payload) => payload.directions.flatMap((entry) =>
+    entry.bars.flatMap(([birth, death]) => death === null ? [birth] : [birth, death])));
+  const limit = Math.max(1, ...endpoints) * 1.06;
+  const width = canvas.clientWidth;
+  const height = Math.max(87, 9 * result.bars.length + 30);
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const context = canvas.getContext("2d");
+  context.scale(ratio, ratio);
+  context.font = "11px system-ui";
+  context.textAlign = "center";
+  const start = 23;
+  const extent = width - start * 2;
+  for (let tick = 0; tick <= 4; tick += 1) {
+    const x = start + tick * extent / 4;
+    context.strokeStyle = "#ced8cf";
+    context.beginPath();
+    context.moveTo(x, 5);
+    context.lineTo(x, height - 21);
+    context.stroke();
+    context.fillStyle = "#4a5b58";
+    context.fillText(number.format(tick * limit / 4), x, height - 5);
+  }
+  for (const [index, [birth, death]] of result.bars.entries()) {
+    const y = 9 + index * 9;
+    context.strokeStyle = death === null ? "#b56a0b" : "#14695e";
+    context.lineWidth = 2;
+    context.setLineDash(death === null ? [4, 3] : []);
+    context.beginPath();
+    context.moveTo(start + birth / limit * extent, y);
+    context.lineTo(start + (death ?? limit) / limit * extent, y);
+    context.stroke();
+  }
+}
+
+function showView() {
+  const selected = views.some((view) => "#" + view.id === location.hash) ? location.hash.slice(1) : views[0].id;
+  for (const view of views) view.hidden = view.id !== selected;
+  for (const tab of tabs) {
+    if (tab.hash === "#" + selected) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  drawBarcode();
+}
+
+for (const area of document.querySelectorAll("[data-filterable]")) {
+  const filters = [...area.querySelectorAll("select[data-match]")];
+  const rows = [...area.querySelectorAll("tr[data-filter-row]")];
+  const status = area.querySelector("[data-filter-count]");
+  if (!status || !filters.length) continue;
+  function update() {
+    let shown = 0;
+    for (const row of rows) {
+      const visible = filters.every((filter) => !filter.value || row.dataset[filter.dataset.match] === filter.value);
+      row.hidden = !visible;
+      if (visible) shown += 1;
+    }
+    status.textContent = `${shown} ligne${shown > 1 ? "s" : ""} sur ${rows.length}`;
+  }
+  for (const filter of filters) filter.addEventListener("change", update);
+  update();
+}
+window.addEventListener("hashchange", showView);
+window.addEventListener("resize", drawBarcode);
+if (barcode) barcode.addEventListener("change", drawBarcode);
+showView();
+</script>
+</body>
+</html>

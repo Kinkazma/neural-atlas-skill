@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Neural Atlas export v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "provenance",
+    "nodes",
+    "graphs",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "reference"
+      ]
+    },
+    "run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "model_id",
+          "module_path",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "module_path": {
+            "type": "string"
+          },
+          "call_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "enum": [
+              "module",
+              "channel",
+              "head",
+              "mlp_unit",
+              "token",
+              "pixel",
+              "pruning_group",
+              "operation"
+            ]
+          },
+          "tensor_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "axis": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "unit_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "group_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "graphs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "graph_id",
+          "kind",
+          "directed",
+          "construction",
+          "population_id",
+          "weight_meaning",
+          "evidence_ids"
+        ],
+        "properties": {
+          "graph_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "architecture",
+              "similarity",
+              "sensitivity",
+              "intervention"
+            ]
+          },
+          "directed": {
+            "type": "boolean"
+          },
+          "construction": {
+            "type": "object"
+          },
+          "population_id": {
+            "type": "string"
+          },
+          "weight_meaning": {
+            "type": "string"
+          },
+          "threshold_policy": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "signed": {
+            "type": "boolean"
+          },
+          "edge_artifact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "node_artifact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_id",
+          "object_id",
+          "run_id",
+          "name",
+          "definition",
+          "population_id",
+          "value",
+          "unit",
+          "provenance",
+          "evidence_ids"
+        ],
+        "properties": {
+          "metric_id": {
+            "type": "string"
+          },
+          "object_id": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "population_id": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "direction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "normalization": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uncertainty": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "provenance": {
+            "enum": [
+              "observed",
+              "synthetic",
+              "reference"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Portable relative path inside ATLAS_ROOT; runtime validator checks confinement."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "provenance": {
+            "enum": [
+              "observed",
+              "synthetic",
+              "reference"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "installation",
+              "rtd",
+              "integration",
+              "research"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

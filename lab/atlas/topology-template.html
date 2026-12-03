@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Topologie · Neural Atlas</title>
+  <style>
+    :root { color-scheme: light; font: 15px/1.55 'Avenir Next', Avenir, system-ui, sans-serif; color: #162f30; background: #f6f4ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { color: #fbf8e9; background: #143738; padding: 30px 0 41px; }
+    .wrap { width: min(calc(100% - 36px), 1050px); margin: auto; }
+    header a { color: #ffdd84; font-size: .85rem; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.1; }
+    h1 { font-size: clamp(2.85rem, 6vw, 5rem); margin: .17em 0 .18em; }
+    h2 { font-size: 1.7rem; }
+    h3 { font-size: .99rem; }
+    main { padding: 25px 0 38px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    article { min-width: 0; background: #fffefb; border: 1px solid #ced8d1; border-radius: 7px; padding: 19px; }
+    article h2 + p { margin-top: 9px; }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 14px 0; }
+    .metrics div { min-width: 0; background: #edf2ed; padding: 8px 11px; border-radius: 4px; }
+    .metrics strong { display: block; font: 700 1.45rem/1.25 Georgia, serif; overflow-wrap: anywhere; }
+    .metrics span { display: block; font-size: .87rem; }
+    .command { margin-top: 13px; }
+    .command div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    pre { margin: 5px 0 0; padding: 10px; background: #f5f4ec; border-radius: 4px; overflow-wrap: anywhere; white-space: pre-wrap; font-size: .82rem; line-height: 1.55; }
+    button { font: inherit; font-size: .86rem; border: 1px solid #aabbb3; border-radius: 4px; padding: 4px 8px; background: #fffefb; color: #11675f; cursor: pointer; }
+    a { color: #11675f; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid #ba6403; outline-offset: 2px; }
+    .evidence { display: block; margin-top: 13px; }
+    .limits { color: #4c6160; font-size: .88rem; margin-top: 12px; }
+    .context { color: #4c6160; margin-bottom: 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 387px) { article { padding: 14px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <a href="index.html">Neural Atlas</a>
+    <h1>Topologie</h1>
+    <p>Persistance sur Metal et entraînement d’autoencodeurs avec RTD-AE.</p>
+  </div></header>
+  <main class="wrap">
+    <p class="context">Exécutez les commandes depuis <code>lab</code>.</p>
+    <div class="grid">
+      <article>
+        <h2>Persistance GPU</h2>
+        <p>Calcule les barcodes H0 et H1 d’un nuage de points ou d’une matrice d’arêtes pondérées, sur F₂.</p>
+        <div class="metrics">
+          <div><strong><!--GPU_ORACLE--></strong><span>graphes comparés à l’oracle</span></div>
+          <div><strong><!--GPU_DIGITS--></strong><span>observations réelles appariées</span></div>
+        </div>
+        <section class="command"><div><h3>Calculer et vérifier un barcode</h3><button type="button">Copier</button></div><pre><code>./atlas-lab ph --input evidence/gpu-rtd-ae/square-points.json --backend metal --verify-cpu</code></pre></section>
+        <section class="command"><div><h3>Comparer les couches de DigitNet</h3><button type="button">Copier</button></div><pre><code>./atlas-lab rtd --input evidence/fixtures/digits-001/paired-representations.json --backend metal --persistence metal</code></pre></section>
+        <p class="limits">Poids float32, jusqu’à 1 024 sommets selon le budget mémoire. Une arête de poids zéro existe. Une arête absente se code <code>null</code>.</p>
+        <a class="evidence" href="../evidence/qualification/metal-independent.json">Voir les contrôles de parité et de mémoire</a>
+      </article>
+      <article>
+        <h2>RTD-AE</h2>
+        <p>Entraîne un autoencodeur avec une perte topologique et expose ses résultats d’évaluation et ses checkpoints de reprise.</p>
+        <div class="metrics">
+          <div><strong><!--AE_CONFIGS--></strong><span>configurations de gradient comparées</span></div>
+          <div><strong><!--AE_ERROR--></strong><span>écart absolu maximal du gradient MPS avec sélection Metal</span></div>
+        </div>
+        <!--AE_COMMANDS-->
+        <p class="limits">Le gradient ordinaire est vérifié au voisinage de sélections stables d’arêtes critiques. Le routage historique, le contournement du minimum et le lissage suivent des règles de gradient distinctes.</p>
+        <a class="evidence" href="../evidence/qualification/rtdae-independent.json">Voir les contrôles numériques et les politiques de gradient</a>
+        <!--AE_TRAINING_LINK-->
+      </article>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll('.command button').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const block = button.closest('.command').querySelector('code');
+        try {
+          await navigator.clipboard.writeText(block.textContent);
+          button.textContent = 'Copié';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(block);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+          button.textContent = 'Sélectionné';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

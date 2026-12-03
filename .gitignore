@@ -1,0 +1,17 @@
+.atlas-installed/
+.codex/
+**/.venv/
+**/.venv-holonomy/
+**/.venv-channel-metrics/
+**/node_modules/
+**/__pycache__/
+*.pyc
+.DS_Store
+**/ATLAS_INSTALLATION.txt
+lab/runs/
+lab/evidence/fixtures/
+lab/evidence/qualification/
+lab/evidence/atlas/
+lab/atlas/topology.html
+lab/readers/graph/graph.bundle.js
+docs/figures/atlas-bilingual-feedback.png

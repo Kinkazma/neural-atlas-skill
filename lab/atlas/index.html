@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Neural Atlas</title>
+  <style>
+    :root { font-family: 'Avenir Next', Avenir, system-ui, sans-serif; color: #162f30; background: #f6f4ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { color: #fbf8e9; background: #143738; padding: 36px 0 48px; }
+    .wrap { width: min(calc(100% - 36px), 900px); margin: auto; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; }
+    h1 { font-size: clamp(3rem, 7vw, 5rem); margin: .22em 0 .1em; }
+    h2 { font-size: 1.55rem; }
+    p { line-height: 1.55; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 18px; padding-top: 26px; }
+    a { display: block; background: #fffefb; color: #162f30; border: 1px solid #ced8d1; border-radius: 7px; padding: 21px; text-decoration: none; }
+    a:hover, a:focus-visible { outline: 2px solid #11675f; outline-offset: 2px; }
+    a p { color: #4c6160; margin: .7em 0; }
+    a span { color: #11675f; text-decoration: underline; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>Neural Atlas</h1>
+    <p>Explorez les activations, les graphes et les effets mesurés dans un réseau.</p>
+  </div></header>
+  <main class="wrap">
+    <nav aria-label="Expériences et outils">
+      <a href="../runs/digits-heldout-001/index.html">
+        <h2>Chiffres manuscrits</h2>
+        <p>Micro-réseau entraîné et mesures sur des chiffres réels du jeu de test.</p>
+        <span>Explorer les mesures observées</span>
+      </a>
+      <a href="../runs/toy-residual-001/index.html">
+        <h2>Réseau résiduel jouet</h2>
+        <p>Quatre canaux et des contrôles aux effets calculables.</p>
+        <span>Explorer le cas synthétique</span>
+      </a>
+      <a href="topology.html">
+        <h2>Topologie</h2>
+        <p>Persistance, RTD et RTD-AE. Commandes et résultats de vérification.</p>
+        <span>Voir les outils et les preuves</span>
+      </a>
+      <a href="../runs/paired-entry.html">
+        <h2>TruFor original</h2>
+        <p>Lecteur de paires annotées, de réponses des couches et d’interventions.</p>
+        <span>Ouvrir le lecteur</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

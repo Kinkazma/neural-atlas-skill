@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Neural Atlas run manifest v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "status",
+    "provenance",
+    "hypothesis",
+    "model",
+    "data",
+    "execution",
+    "outputs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "running",
+        "passed",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "observed",
+        "synthetic",
+        "reference"
+      ]
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "code_commit",
+        "checkpoint_sha256"
+      ],
+      "properties": {
+        "code_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checkpoint_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "manifest_sha256",
+        "split",
+        "paired_ids_artifact"
+      ],
+      "properties": {
+        "manifest_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "split": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paired_ids_artifact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "device_requested",
+        "device_effective",
+        "dtype",
+        "seed",
+        "command"
+      ],
+      "properties": {
+        "device_requested": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "device_effective": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dtype": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "command": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "sha256",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Portable relative path inside ATLAS_ROOT; runtime validator checks confinement."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "provenance": {
+            "enum": [
+              "observed",
+              "synthetic",
+              "reference"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "installation",
+              "rtd",
+              "integration",
+              "research"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

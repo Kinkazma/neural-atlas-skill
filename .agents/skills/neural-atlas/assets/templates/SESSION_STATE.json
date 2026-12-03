@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "project_name": "Neural Atlas",
+  "current_phase": "installation",
+  "status": "planned",
+  "created_at": null,
+  "updated_at": null,
+  "atlas_root_hint": null,
+  "source_repositories": [],
+  "artifacts": [],
+  "phase_evidence_ids": [],
+  "acceptance_checks": [
+    {
+      "id": "environment_observed",
+      "status": "planned",
+      "evidence_ids": [],
+      "reason": null
+    },
+    {
+      "id": "core_smoke",
+      "status": "planned",
+      "evidence_ids": [],
+      "reason": null
+    },
+    {
+      "id": "tool_inventory_complete",
+      "status": "planned",
+      "evidence_ids": [],
+      "reason": null
+    },
+    {
+      "id": "handoff_reproducible",
+      "status": "planned",
+      "evidence_ids": [],
+      "reason": null
+    }
+  ],
+  "blockers": [],
+  "next_actions": [
+    "Identifier le matériel et les environnements locaux ; exécuter preflight.py."
+  ],
+  "resume_command": null,
+  "phase_history": [],
+  "pack_root_hint": null
+}
