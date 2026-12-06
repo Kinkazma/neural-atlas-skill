@@ -1,5 +1,7 @@
 # Neural Atlas — A skill for neural network analysis and optimization
 
+[![Download Neural Atlas](https://img.shields.io/badge/Download%20Neural%20Atlas-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kinkazma/neural-atlas-skill/releases/download/v0.1.0/neural-atlas-skill-v0.1.0.zip)
+
 [Tools](docs/tools.md) · [Experiments and evidence](docs/experiments.md) · [Changelog](CHANGELOG.md)
 
 Neural Atlas gives AI agents a research protocol and a local lab for working on neural networks. An agent can record activations at specific layers, measure how representations differ, and test what happens to the output when it removes a channel or substitutes an activation. The lab includes Python tools, a Codex integration and an HTML reader for the results.
